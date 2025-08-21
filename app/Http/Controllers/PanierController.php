@@ -12,7 +12,7 @@ class PanierController extends Controller
     {
         $cart = session()->get('cart', []);
 
-        // Calcul du total (prix * quantité)
+        
         $total = collect($cart)->sum(function ($item) {
             return $item['prix'] * $item['quantite'];
         });
@@ -25,7 +25,7 @@ class PanierController extends Controller
     {
         $cart = session()->get('cart', []);
 
-        // Vérifie si le plat est déjà dans le panier
+        
         $key = array_search($menu->id, array_column($cart, 'id'));
 
         if ($key !== false) {
@@ -44,7 +44,7 @@ class PanierController extends Controller
         return redirect()->back()->with('success', "{$menu->titre} a été ajouté au panier !");
     }
 
-    // Supprime un plat du panier
+    
     public function remove($id)
     {
         $cart = session()->get('cart', []);
@@ -55,7 +55,7 @@ class PanierController extends Controller
             }
         }
 
-        // Réindexation pour éviter les "trous"
+        
         $cart = array_values($cart);
 
         session()->put('cart', $cart);
@@ -63,7 +63,7 @@ class PanierController extends Controller
         return redirect()->back()->with('success', "Le plat a été retiré du panier !");
     }
 
-    // Vide tout le panier
+   
     public function clear()
     {
         session()->forget('cart');

@@ -28,7 +28,6 @@
     <form action="{{ route('commande.validation') }}" method="POST">
       @csrf
 
-      <!-- Informations client -->
       <div class="mb-3">
         <label for="name" class="form-label">Nom complet</label>
         <input type="text" name="name" class="form-control" id="name" placeholder="Votre nom complet" required>
@@ -46,7 +45,6 @@
         <input type="tel" name="phone" class="form-control" id="phone" placeholder="+221 77 123 45 67" required>
       </div>
 
-      <!-- Récapitulatif du panier -->
       <div class="cart-summary">
         <h5>Récapitulatif du panier :</h5>
         @if(count($cart) === 0)
@@ -65,13 +63,11 @@
         @endif
       </div>
 
-      <!-- Montant total -->
       <div class="mb-3">
         <label for="amount" class="form-label">Montant de l'achat</label>
         <input type="text" name="amount" class="form-control" id="amount" value="{{ number_format($total, 0, ',', ' ') }} FCFA" readonly>
       </div>
 
-      <!-- Mode de paiement -->
       <div class="mb-3">
         <label for="payment" class="form-label">Mode de paiement</label>
         <select class="form-select" name="payment" id="payment" required>
@@ -82,7 +78,6 @@
         </select>
       </div>
 
-      <!-- Champ caché pour le panier -->
       <input type="hidden" name="cart_data" value="{{ json_encode($cart) }}">
 
       <button type="submit" class="btn btn-validate">Valider la commande</button>

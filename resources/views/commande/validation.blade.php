@@ -1,3 +1,6 @@
+Voici votre code HTML **sans les commentaires** :
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,11 +8,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Commande Validée - Le Gourmet</title>
 
-<!-- Bootstrap et FontAwesome -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-<!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
@@ -70,7 +71,6 @@ body {
     </div>
 
 <script>
-  // Vider le panier côté client
   localStorage.removeItem('cart');
 
   function fermerSite() {
@@ -83,3 +83,4 @@ body {
 
 </body>
 </html>
+```

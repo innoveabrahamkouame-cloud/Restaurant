@@ -1,3 +1,6 @@
+Voici votre code HTML **sans les commentaires** :
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -52,13 +55,10 @@
         </div>
       @endforeach
 
-      <!-- Total général -->
       <p class="total">Total : {{ number_format($total, 0, ',', ' ') }} FCFA</p>
 
-      <!-- Bouton de confirmation -->
       <a href="{{ route('commande.confirmation') }}" class="btn btn-confirm">Confirmer la commande</a>
 
-      <!-- Bouton vider le panier -->
       <form action="{{ route('panier.clear') }}" method="POST" style="text-align:center; margin-top:10px;">
         @csrf
         @method('DELETE')
@@ -71,3 +71,4 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+```

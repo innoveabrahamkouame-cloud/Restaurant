@@ -11,18 +11,18 @@ class Commande extends Model
 
     protected $fillable = [
         'user_id',
-        'menu_id',          // 
+        'menu_id',          
         'nom',
         'adresse_livraison',
         'email',
         'telephone',
         'payment_method',
         'montant',
-        'cart_data',        // contient le panier complet
+        'cart_data',        
     ];
 
     protected $casts = [
-        'cart_data' => 'array', // auto-décode JSON en array
+        'cart_data' => 'array', 
     ];
 
     public function menu()

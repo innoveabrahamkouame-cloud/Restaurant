@@ -29,7 +29,6 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg custom-navbar shadow-sm sticky-top">
   <div class="container">
     <a class="navbar-brand fw-bold" href="{{ url('/') }}">Le Gourmet</a>
@@ -57,12 +56,10 @@
   </div>
 </nav>
 
-<!-- Header -->
 <div class="menu-header">
   <h1>Menu - Nos délicieux plats</h1>
 </div>
 
-<!-- Menu Cards -->
 <div class="container">
   <div class="row g-4" id="menu-cards">
 
@@ -75,7 +72,6 @@
             <p class="card-text text-muted">{{ $menu->description }}</p>
             <p class="fw-bold">{{ number_format($menu->prix, 0, ',', ' ') }} FCFA</p>
             
-            <!-- Formulaire pour ajouter au panier -->
             <form action="{{ route('panier.add', $menu->id) }}" method="POST">
               @csrf
               <button type="submit" class="btn btn-order w-100">Commander</button>
@@ -88,7 +84,6 @@
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer class="text-center py-4 mt-5 border-top">
   <p class="mb-1 fw-semibold">Le Gourmet © 2025</p>
   <p class="text-muted small">Savourez l'excellence</p>
@@ -96,7 +91,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // Recherche dynamique
   document.getElementById('search').addEventListener('input', function() {
     const query = this.value.toLowerCase();
     document.querySelectorAll('.menu-item').forEach(item => {

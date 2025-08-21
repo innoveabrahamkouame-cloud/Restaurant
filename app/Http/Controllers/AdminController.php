@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Commande;  // import du modèle Commande
-use App\Models\User;     // import du modèle User
+use App\Models\Commande;  
+use App\Models\User;     
 
 class AdminController extends Controller
 {

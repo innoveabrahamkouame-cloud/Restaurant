@@ -9,7 +9,7 @@ class MenuController extends Controller
     {
         $menus = Menu::all();
 
-        // Récupère le panier depuis la session
+        
         $cart = session()->get('cart', []);
         $cartCount = collect($cart)->sum('quantite'); // total des articles
 

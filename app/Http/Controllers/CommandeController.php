@@ -9,18 +9,14 @@ use Illuminate\Support\Facades\Auth;
 
 class CommandeController extends Controller
 {
-    /**
-     * Affiche le formulaire de commande
-     */
+    
     public function create()
     {
         $menus = Menu::all();
         return view('panier', compact('menus'));
     }
 
-    /**
-     * Enregistre une commande rapide (sélection d’un seul menu)
-     */
+    
     public function store(Request $request)
     {
         $request->validate([
@@ -50,9 +46,7 @@ class CommandeController extends Controller
         return redirect()->route('commande.show', $commande);
     }
 
-    /**
-     * Affiche la page de confirmation avec le panier
-     */
+    
     public function confirmation()
     {
         $cart = session()->get('cart', []);
@@ -65,9 +59,7 @@ class CommandeController extends Controller
         return view('commande.confirmation', compact('cart', 'total'));
     }
 
-    /**
-     * Enregistre la commande depuis la page de confirmation (panier complet)
-     */
+    
     public function validationCommande(Request $request)
     {
         $request->validate([
@@ -103,9 +95,7 @@ class CommandeController extends Controller
                          ->with('success', 'Commande validée !');
     }
 
-    /**
-     * Affiche la page de validation d’une commande
-     */
+    
     public function validation(Commande $commande)
     {
         return view('commande.validation', compact('commande'));
